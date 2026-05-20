@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="QTrip Test Suite" verbose="2" parallel="false">
+    <test name="QTrip Tests">
+        <groups>
+            <run>
+                <include name="Login Flow"/>
+                <include name="Search and Filter flow"/>
+                <include name="Booking and Cancellation Flow"/>
+                <include name="Reliability Flow"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="qtriptest.tests.testCase_01"/>
+            <class name="qtriptest.tests.testCase_02"/>
+            <class name="qtriptest.tests.testCase_03"/>
+            <class name="qtriptest.tests.testCase_04"/>
+        </classes>
+    </test>
+</suite>

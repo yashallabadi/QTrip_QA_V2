@@ -1,17 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+<testng-results ignored="0" total="12" passed="12" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-05-20T22:42:02 IST" name="Gradle suite" finished-at="2026-05-20T22:42:39 IST" duration-ms="37267">
+  <suite started-at="2026-05-20T23:33:31 IST" name="QTrip Test Suite" finished-at="2026-05-20T23:37:37 IST" duration-ms="245856">
     <groups>
+      <group name="Booking and Cancellation Flow">
+        <method signature="testCase_03.TestCase03(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:3, instance:qtriptest.tests.testCase_03@48bb62]" name="TestCase03" class="qtriptest.tests.testCase_03"/>
+      </group> <!-- Booking and Cancellation Flow -->
+      <group name="Reliability Flow">
+        <method signature="testCase_04.TestCase04(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:4, instance:qtriptest.tests.testCase_04@353352b6]" name="TestCase04" class="qtriptest.tests.testCase_04"/>
+      </group> <!-- Reliability Flow -->
+      <group name="Search and Filter flow">
+        <method signature="testCase_02.TestCase02(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:2, instance:qtriptest.tests.testCase_02@5032714f]" name="TestCase02" class="qtriptest.tests.testCase_02"/>
+      </group> <!-- Search and Filter flow -->
+      <group name="Login Flow">
+        <method signature="testCase_01.TestCase01(java.lang.String,java.lang.String)[pri:1, instance:qtriptest.tests.testCase_01@5b218417]" name="TestCase01" class="qtriptest.tests.testCase_01"/>
+      </group> <!-- Login Flow -->
     </groups>
-    <test started-at="2026-05-20T22:42:02 IST" name="Gradle test" finished-at="2026-05-20T22:42:39 IST" duration-ms="37267">
+    <test started-at="2026-05-20T23:33:31 IST" name="QTrip Tests" finished-at="2026-05-20T23:37:37 IST" duration-ms="245856">
       <class name="qtriptest.tests.testCase_01">
-        <test-method is-config="true" signature="setup()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:04 IST" name="setup" finished-at="2026-05-20T22:42:06 IST" duration-ms="2240" status="PASS">
+        <test-method is-config="true" signature="createDriver()[pri:0, instance:qtriptest.tests.testCase_01@5b218417]" started-at="2026-05-20T23:33:31 IST" name="createDriver" finished-at="2026-05-20T23:33:33 IST" duration-ms="2678" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:06 IST" name="TestCase01" data-provider="dpMethod" finished-at="2026-05-20T22:42:11 IST" duration-ms="4652" status="PASS">
+        </test-method> <!-- createDriver -->
+        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:1, instance:qtriptest.tests.testCase_01@5b218417]" started-at="2026-05-20T23:33:35 IST" name="TestCase01" description="Verify user registration - login - logout" data-provider="dpMethod" finished-at="2026-05-20T23:33:41 IST" duration-ms="5495" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -27,15 +39,7 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- TestCase01 -->
-        <test-method is-config="true" signature="teardown()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:11 IST" name="teardown" finished-at="2026-05-20T22:42:11 IST" duration-ms="91" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- teardown -->
-        <test-method is-config="true" signature="setup()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:11 IST" name="setup" finished-at="2026-05-20T22:42:21 IST" duration-ms="10166" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:21 IST" name="TestCase01" data-provider="dpMethod" finished-at="2026-05-20T22:42:27 IST" duration-ms="5445" status="PASS">
+        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:1, instance:qtriptest.tests.testCase_01@5b218417]" started-at="2026-05-20T23:33:41 IST" name="TestCase01" description="Verify user registration - login - logout" data-provider="dpMethod" finished-at="2026-05-20T23:33:45 IST" duration-ms="3878" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -51,15 +55,7 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- TestCase01 -->
-        <test-method is-config="true" signature="teardown()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:27 IST" name="teardown" finished-at="2026-05-20T22:42:27 IST" duration-ms="73" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- teardown -->
-        <test-method is-config="true" signature="setup()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:27 IST" name="setup" finished-at="2026-05-20T22:42:33 IST" duration-ms="6162" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setup -->
-        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:33 IST" name="TestCase01" data-provider="dpMethod" finished-at="2026-05-20T22:42:39 IST" duration-ms="6265" status="PASS">
+        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:1, instance:qtriptest.tests.testCase_01@5b218417]" started-at="2026-05-20T23:33:45 IST" name="TestCase01" description="Verify user registration - login - logout" data-provider="dpMethod" finished-at="2026-05-20T23:33:49 IST" duration-ms="3776" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -75,11 +71,338 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- TestCase01 -->
-        <test-method is-config="true" signature="teardown()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:39 IST" name="teardown" finished-at="2026-05-20T22:42:39 IST" duration-ms="138" status="PASS">
+        <test-method is-config="true" signature="teardown()[pri:0, instance:qtriptest.tests.testCase_01@5b218417]" started-at="2026-05-20T23:37:37 IST" name="teardown" finished-at="2026-05-20T23:37:37 IST" duration-ms="75" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- teardown -->
       </class> <!-- qtriptest.tests.testCase_01 -->
-    </test> <!-- Gradle test -->
-  </suite> <!-- Gradle suite -->
+      <class name="qtriptest.tests.testCase_04">
+        <test-method is-config="true" signature="createDriver()[pri:0, instance:qtriptest.tests.testCase_04@353352b6]" started-at="2026-05-20T23:33:33 IST" name="createDriver" finished-at="2026-05-20T23:33:33 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDriver -->
+        <test-method signature="TestCase04(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:4, instance:qtriptest.tests.testCase_04@353352b6]" started-at="2026-05-20T23:36:04 IST" name="TestCase04" description="Verify that Booking history can be viewed" data-provider="dpMethod" finished-at="2026-05-20T23:36:26 IST" duration-ms="21681" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC4_1@gmail.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[abc@123]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Bengaluru;Niaboytown;Chicky;01-01-2027;2]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[Kolkata;Thton;Cha Cha;01-02-2027;3]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[Malaysia;Wootkentree;Bom Bom;02-12-2027;1]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase04 -->
+        <test-method signature="TestCase04(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:4, instance:qtriptest.tests.testCase_04@353352b6]" started-at="2026-05-20T23:36:26 IST" name="TestCase04" description="Verify that Booking history can be viewed" data-provider="dpMethod" finished-at="2026-05-20T23:37:16 IST" duration-ms="49897" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC4_2@gmail.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[abc@321]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Bengaluru;Fort Sionnnn;Chicky;01-01-2027;2]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[Kolkata;North Gelgoon;Cha Cha;01-02-2027;3]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[Malaysia;Wootkentree;Lya;02-12-2027;1]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase04 -->
+        <test-method signature="TestCase04(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:4, instance:qtriptest.tests.testCase_04@353352b6]" started-at="2026-05-20T23:37:16 IST" name="TestCase04" description="Verify that Booking history can be viewed" data-provider="dpMethod" finished-at="2026-05-20T23:37:37 IST" duration-ms="20916" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC4_3@gmail.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[abc@321]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Goa;Perthby;Chicky;01-01-2027;2]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[Bengaluru;Niaboytown;Chicky;01-01-2027;2]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[Bengaluru;Fort Sionnnn;Chicky;01-01-2027;2]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase04 -->
+      </class> <!-- qtriptest.tests.testCase_04 -->
+      <class name="qtriptest.tests.testCase_03">
+        <test-method is-config="true" signature="createDriver()[pri:0, instance:qtriptest.tests.testCase_03@48bb62]" started-at="2026-05-20T23:33:33 IST" name="createDriver" finished-at="2026-05-20T23:33:33 IST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDriver -->
+        <test-method signature="TestCase03(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:3, instance:qtriptest.tests.testCase_03@48bb62]" started-at="2026-05-20T23:34:45 IST" name="TestCase03" description="Verify that adventure booking and cancellation works fine" data-provider="dpMethod" finished-at="2026-05-20T23:35:12 IST" duration-ms="26126" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC3_1@gmaill.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[abc@123]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Bengaluru]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[Niaboytown]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[palam]]>
+              </value>
+            </param>
+            <param index="5">
+              <value>
+                <![CDATA[16-11-2026]]>
+              </value>
+            </param>
+            <param index="6">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase03 -->
+        <test-method signature="TestCase03(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:3, instance:qtriptest.tests.testCase_03@48bb62]" started-at="2026-05-20T23:35:12 IST" name="TestCase03" description="Verify that adventure booking and cancellation works fine" data-provider="dpMethod" finished-at="2026-05-20T23:35:38 IST" duration-ms="26452" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC3_2@gmail.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[abc@123]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Singapore]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[Grand Ashland]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[biden]]>
+              </value>
+            </param>
+            <param index="5">
+              <value>
+                <![CDATA[26-11-2026]]>
+              </value>
+            </param>
+            <param index="6">
+              <value>
+                <![CDATA[4]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase03 -->
+        <test-method signature="TestCase03(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:3, instance:qtriptest.tests.testCase_03@48bb62]" started-at="2026-05-20T23:35:38 IST" name="TestCase03" description="Verify that adventure booking and cancellation works fine" data-provider="dpMethod" finished-at="2026-05-20T23:36:04 IST" duration-ms="25834" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TC3_3@gmail.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[abc@123]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Bangkok]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[Tifwales Ferry]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[prabhu]]>
+              </value>
+            </param>
+            <param index="5">
+              <value>
+                <![CDATA[26-12-2026]]>
+              </value>
+            </param>
+            <param index="6">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase03 -->
+      </class> <!-- qtriptest.tests.testCase_03 -->
+      <class name="qtriptest.tests.testCase_02">
+        <test-method is-config="true" signature="createDriver()[pri:0, instance:qtriptest.tests.testCase_02@5032714f]" started-at="2026-05-20T23:33:33 IST" name="createDriver" finished-at="2026-05-20T23:33:33 IST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDriver -->
+        <test-method signature="TestCase02(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:2, instance:qtriptest.tests.testCase_02@5032714f]" started-at="2026-05-20T23:33:49 IST" name="TestCase02" description="Verify that Search and filters work fine" data-provider="dpMethod" finished-at="2026-05-20T23:34:08 IST" duration-ms="18853" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Bengaluru]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Cycling Routes]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[6-12 Hours]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[9]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase02 -->
+        <test-method signature="TestCase02(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:2, instance:qtriptest.tests.testCase_02@5032714f]" started-at="2026-05-20T23:34:08 IST" name="TestCase02" description="Verify that Search and filters work fine" data-provider="dpMethod" finished-at="2026-05-20T23:34:27 IST" duration-ms="18609" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Singapore]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Hillside Getaways]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[6-12 Hours]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[8]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase02 -->
+        <test-method signature="TestCase02(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:2, instance:qtriptest.tests.testCase_02@5032714f]" started-at="2026-05-20T23:34:27 IST" name="TestCase02" description="Verify that Search and filters work fine" data-provider="dpMethod" finished-at="2026-05-20T23:34:45 IST" duration-ms="18744" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Goa]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Party Spots]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2-6 Hours]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+            <param index="4">
+              <value>
+                <![CDATA[11]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase02 -->
+      </class> <!-- qtriptest.tests.testCase_02 -->
+    </test> <!-- QTrip Tests -->
+  </suite> <!-- QTrip Test Suite -->
 </testng-results>
