@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-05-20T22:42:02 IST" name="Gradle suite" finished-at="2026-05-20T22:42:39 IST" duration-ms="37267">
+    <groups>
+    </groups>
+    <test started-at="2026-05-20T22:42:02 IST" name="Gradle test" finished-at="2026-05-20T22:42:39 IST" duration-ms="37267">
+      <class name="qtriptest.tests.testCase_01">
+        <test-method is-config="true" signature="setup()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:04 IST" name="setup" finished-at="2026-05-20T22:42:06 IST" duration-ms="2240" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:06 IST" name="TestCase01" data-provider="dpMethod" finished-at="2026-05-20T22:42:11 IST" duration-ms="4652" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[testuser@gmail.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[abc@123]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase01 -->
+        <test-method is-config="true" signature="teardown()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:11 IST" name="teardown" finished-at="2026-05-20T22:42:11 IST" duration-ms="91" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- teardown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:11 IST" name="setup" finished-at="2026-05-20T22:42:21 IST" duration-ms="10166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:21 IST" name="TestCase01" data-provider="dpMethod" finished-at="2026-05-20T22:42:27 IST" duration-ms="5445" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[TESTUSER@gmail.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[123456.0]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase01 -->
+        <test-method is-config="true" signature="teardown()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:27 IST" name="teardown" finished-at="2026-05-20T22:42:27 IST" duration-ms="73" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- teardown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:27 IST" name="setup" finished-at="2026-05-20T22:42:33 IST" duration-ms="6162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:33 IST" name="TestCase01" data-provider="dpMethod" finished-at="2026-05-20T22:42:39 IST" duration-ms="6265" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[123_USER_low@gmail.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[QWERTY!!!!]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase01 -->
+        <test-method is-config="true" signature="teardown()[pri:0, instance:qtriptest.tests.testCase_01@f736069]" started-at="2026-05-20T22:42:39 IST" name="teardown" finished-at="2026-05-20T22:42:39 IST" duration-ms="138" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- teardown -->
+      </class> <!-- qtriptest.tests.testCase_01 -->
+    </test> <!-- Gradle test -->
+  </suite> <!-- Gradle suite -->
+</testng-results>
