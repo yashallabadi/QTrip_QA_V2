@@ -6,9 +6,11 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import qtriptest.SeleniumWrapper;
 
 public class AdventureDetailsPage {
     WebDriver driver;
+    SeleniumWrapper wrapper = new SeleniumWrapper();
 
     By nameInputLocator = By.xpath("//input[@type='text'][@name='name']");
     By dateInputLocator = By.xpath("//input[@type='date'][@name='date']");
@@ -24,21 +26,18 @@ public class AdventureDetailsPage {
         try {
             WebElement nameInput = new WebDriverWait(driver, 10)
                     .until(ExpectedConditions.visibilityOfElementLocated(nameInputLocator));
-            nameInput.clear();
-            nameInput.sendKeys(guestName);
+            wrapper.sendKeys(nameInput, guestName);
 
-            WebElement dateInput = driver.findElement(dateInputLocator);
+            WebElement dateInput = wrapper.findElementWithRetry(driver, dateInputLocator, 3);
             ((JavascriptExecutor) driver).executeScript(
                     "arguments[0].value = arguments[1]", dateInput, convertDate(date));
 
-            WebElement personInput = driver.findElement(personInputLocator);
-            personInput.clear();
-            personInput.sendKeys(count);
+            WebElement personInput = wrapper.findElementWithRetry(driver, personInputLocator, 3);
+            wrapper.sendKeys(personInput, count);
 
             WebElement reserveBtn = new WebDriverWait(driver, 10)
                     .until(ExpectedConditions.elementToBeClickable(reserveButtonLocator));
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true)", reserveBtn);
-            reserveBtn.click();
+            wrapper.click(reserveBtn, driver);
             return true;
         } catch (Exception e) {
             return false;

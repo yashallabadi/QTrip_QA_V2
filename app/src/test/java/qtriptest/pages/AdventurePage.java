@@ -7,9 +7,11 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import qtriptest.SeleniumWrapper;
 
 public class AdventurePage {
     WebDriver driver;
+    SeleniumWrapper wrapper = new SeleniumWrapper();
 
     By adventureCardsLocator = By.cssSelector("#data a[href*='detail']");
     By durationSelectLocator = By.id("duration-select");
@@ -50,18 +52,22 @@ public class AdventurePage {
     }
 
     public void clearDurationFilter() {
-        try {
-            driver.findElement(By.xpath("//*[contains(@onclick,'clearDuration')]")).click();
-        } catch (Exception e) {
+        WebElement btn = wrapper.findElementWithRetry(driver,
+                By.xpath("//*[contains(@onclick,'clearDuration')]"), 3);
+        if (btn != null) {
+            wrapper.click(btn, driver);
+        } else {
             new Select(driver.findElement(durationSelectLocator)).selectByIndex(0);
         }
         try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
     }
 
     public void clearCategoryFilter() {
-        try {
-            driver.findElement(By.xpath("//*[contains(@onclick,'clearCategory')]")).click();
-        } catch (Exception e) {
+        WebElement btn = wrapper.findElementWithRetry(driver,
+                By.xpath("//*[contains(@onclick,'clearCategory')]"), 3);
+        if (btn != null) {
+            wrapper.click(btn, driver);
+        } else {
             new Select(driver.findElement(categorySelectLocator)).selectByIndex(0);
         }
         try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
@@ -73,7 +79,7 @@ public class AdventurePage {
         WebElement adventure = new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(
                         By.xpath("//*[@id='data']//*[contains(text(),'" + adventureName + "')]/ancestor::a[1]")));
-        adventure.click();
+        wrapper.click(adventure, driver);
         return new AdventureDetailsPage(driver);
     }
 }

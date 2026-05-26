@@ -28,6 +28,8 @@ dependencies {
     // https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml
     implementation group: 'org.apache.poi', name: 'poi-ooxml', version: '5.2.2'
     
+    // https://mvnrepository.com/artifact/com.relevantcodes/extentreports
+    implementation group: 'com.relevantcodes', name: 'extentreports' , version: '2.41.2'
 }
 
 // Additional config for Crio workspace
@@ -43,7 +45,6 @@ test.dependsOn startScript
 
 test {
     useTestNG() {
-        suites "src/test/java/qtriptest/testng.xml"
         useDefaultListeners = true // generates the test report
     }
 

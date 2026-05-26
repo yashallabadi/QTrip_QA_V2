@@ -2,11 +2,14 @@ package qtriptest.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import qtriptest.SeleniumWrapper;
 
 public class RegisterPage {
     WebDriver driver;
+    SeleniumWrapper wrapper = new SeleniumWrapper();
 
     By emailLocator = By.xpath("//input[@type='email']");
     By passwordLocator = By.xpath("(//input[@type='password'])[1]");
@@ -28,19 +31,23 @@ public class RegisterPage {
     }
 
     public LoginPage register(String email, String password, String confirmPassword) {
-        new WebDriverWait(driver, 10)
-                .until(ExpectedConditions.visibilityOfElementLocated(emailLocator))
-                .sendKeys(email);
-        driver.findElement(passwordLocator).sendKeys(password);
-        driver.findElement(confirmPasswordLocator).sendKeys(confirmPassword);
-        driver.findElement(registerButtonLocator).click();
+        WebElement emailInput = new WebDriverWait(driver, 10)
+                .until(ExpectedConditions.visibilityOfElementLocated(emailLocator));
+        wrapper.sendKeys(emailInput, email);
 
-        // Wait for redirect to login page after registration
+        WebElement passwordInput = wrapper.findElementWithRetry(driver, passwordLocator, 3);
+        wrapper.sendKeys(passwordInput, password);
+
+        WebElement confirmPasswordInput = wrapper.findElementWithRetry(driver, confirmPasswordLocator, 3);
+        wrapper.sendKeys(confirmPasswordInput, confirmPassword);
+
+        WebElement registerButton = wrapper.findElementWithRetry(driver, registerButtonLocator, 3);
+        wrapper.click(registerButton, driver);
+
         try {
             new WebDriverWait(driver, 10)
                     .until(ExpectedConditions.urlContains("login"));
         } catch (Exception e) {
-            // Dismiss any alert (e.g., "Failed - Email already exists") before navigating
             try {
                 driver.switchTo().alert().accept();
             } catch (Exception alertException) {

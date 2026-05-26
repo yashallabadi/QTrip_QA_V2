@@ -6,9 +6,11 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import qtriptest.SeleniumWrapper;
 
 public class HomePage {
     WebDriver driver;
+    SeleniumWrapper wrapper = new SeleniumWrapper();
 
     By registerLinkLocator = By.xpath("//a[contains(@href,'register')]");
     By logoutLocator = By.xpath("//a[contains(text(),'Logout') or contains(text(),'logout')]");
@@ -21,13 +23,13 @@ public class HomePage {
     }
 
     public void navigateTo(String url) {
-        driver.get(url);
+        wrapper.navigate(driver, url);
     }
 
     public RegisterPage clickRegister() {
-        new WebDriverWait(driver, 10)
-                .until(ExpectedConditions.elementToBeClickable(registerLinkLocator))
-                .click();
+        WebElement elem = new WebDriverWait(driver, 10)
+                .until(ExpectedConditions.elementToBeClickable(registerLinkLocator));
+        wrapper.click(elem, driver);
         return new RegisterPage(driver);
     }
 
@@ -42,9 +44,9 @@ public class HomePage {
     }
 
     public void logout() {
-        new WebDriverWait(driver, 10)
-                .until(ExpectedConditions.elementToBeClickable(logoutLocator))
-                .click();
+        WebElement elem = new WebDriverWait(driver, 10)
+                .until(ExpectedConditions.elementToBeClickable(logoutLocator));
+        wrapper.click(elem, driver);
     }
 
     public boolean isLoggedOut() {
@@ -60,8 +62,7 @@ public class HomePage {
     public void searchCity(String cityName) {
         WebElement searchInput = new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.visibilityOfElementLocated(searchInputLocator));
-        searchInput.clear();
-        searchInput.sendKeys(cityName);
+        wrapper.sendKeys(searchInput, cityName);
         try { Thread.sleep(1500); } catch (InterruptedException ignored) {}
     }
 
@@ -98,7 +99,7 @@ public class HomePage {
         List<WebElement> items = driver.findElements(resultsLocator);
         for (WebElement item : items) {
             if (item.getText().trim().equalsIgnoreCase(cityName)) {
-                item.click();
+                wrapper.click(item, driver);
                 break;
             }
         }
@@ -106,9 +107,9 @@ public class HomePage {
     }
 
     public HistoryPage clickReservations() {
-        new WebDriverWait(driver, 10)
-                .until(ExpectedConditions.elementToBeClickable(reservationsLinkLocator))
-                .click();
+        WebElement elem = new WebDriverWait(driver, 10)
+                .until(ExpectedConditions.elementToBeClickable(reservationsLinkLocator));
+        wrapper.click(elem, driver);
         return new HistoryPage(driver);
     }
 }

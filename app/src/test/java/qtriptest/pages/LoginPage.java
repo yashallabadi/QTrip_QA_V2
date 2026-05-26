@@ -2,11 +2,14 @@ package qtriptest.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import qtriptest.SeleniumWrapper;
 
 public class LoginPage {
     WebDriver driver;
+    SeleniumWrapper wrapper = new SeleniumWrapper();
 
     By emailLocator = By.xpath("//input[@type='email']");
     By passwordLocator = By.xpath("//input[@type='password']");
@@ -29,13 +32,17 @@ public class LoginPage {
     }
 
     public boolean login(String email, String password) {
-        new WebDriverWait(driver, 10)
-                .until(ExpectedConditions.visibilityOfElementLocated(emailLocator))
-                .sendKeys(email);
-        driver.findElement(passwordLocator).sendKeys(password);
-        driver.findElement(loginButtonLocator).click();
+        WebElement emailInput = new WebDriverWait(driver, 10)
+                .until(ExpectedConditions.visibilityOfElementLocated(emailLocator));
+        wrapper.sendKeys(emailInput, email);
+
+        WebElement passwordInput = wrapper.findElementWithRetry(driver, passwordLocator, 3);
+        wrapper.sendKeys(passwordInput, password);
+
+        WebElement loginButton = wrapper.findElementWithRetry(driver, loginButtonLocator, 3);
+        wrapper.click(loginButton, driver);
+
         try {
-            // Verify logged in by waiting for URL to leave the login page
             new WebDriverWait(driver, 10)
                     .until(ExpectedConditions.not(ExpectedConditions.urlContains("login")));
             return true;
@@ -46,10 +53,9 @@ public class LoginPage {
 
     public boolean logout() {
         try {
-            new WebDriverWait(driver, 10)
-                    .until(ExpectedConditions.elementToBeClickable(logoutLocator))
-                    .click();
-            // Verify logged out by waiting for register/login links to reappear
+            WebElement logoutElem = new WebDriverWait(driver, 10)
+                    .until(ExpectedConditions.elementToBeClickable(logoutLocator));
+            wrapper.click(logoutElem, driver);
             new WebDriverWait(driver, 10)
                     .until(ExpectedConditions.visibilityOfElementLocated(registerLinkLocator));
             return true;

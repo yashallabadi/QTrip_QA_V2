@@ -7,9 +7,11 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import qtriptest.SeleniumWrapper;
 
 public class HistoryPage {
     WebDriver driver;
+    SeleniumWrapper wrapper = new SeleniumWrapper();
 
     By tableBodyLocator = By.id("reservation-table");
     By tableRowsLocator = By.xpath("//tbody[@id='reservation-table']/tr");
@@ -19,7 +21,7 @@ public class HistoryPage {
     }
 
     public void navigateTo(String url) {
-        driver.get(url);
+        wrapper.navigate(driver, url);
         try { Thread.sleep(1500); } catch (InterruptedException ignored) {}
     }
 
@@ -43,26 +45,26 @@ public class HistoryPage {
 
     public void cancelReservation(String transactionId) {
         try {
-            WebElement row = driver.findElement(By.xpath(
-                    "//tbody[@id='reservation-table']/tr[td[1][contains(text(),'" + transactionId + "')]]"));
+            WebElement row = wrapper.findElementWithRetry(driver, By.xpath(
+                    "//tbody[@id='reservation-table']/tr[td[1][contains(text(),'" + transactionId + "')]]"), 3);
             WebElement cancelBtn = row.findElement(
                     By.xpath(".//button[contains(@class,'cancel') or contains(text(),'Cancel') or contains(@class,'btn-danger')]"));
-            cancelBtn.click();
+            wrapper.click(cancelBtn, driver);
             try { Thread.sleep(500); } catch (InterruptedException ignored) {}
             try {
                 driver.switchTo().alert().accept();
             } catch (Exception e) {
                 try {
-                    driver.findElement(By.xpath(
-                            "//button[contains(text(),'Yes') or contains(text(),'Confirm') or contains(text(),'OK')]")).click();
+                    WebElement confirmBtn = wrapper.findElementWithRetry(driver, By.xpath(
+                            "//button[contains(text(),'Yes') or contains(text(),'Confirm') or contains(text(),'OK')]"), 3);
+                    wrapper.click(confirmBtn, driver);
                 } catch (Exception ignored) {}
             }
         } catch (Exception e) {
-            // fallback: click first cancel button
             try {
-                WebElement btn = driver.findElement(By.xpath(
-                        "//tbody[@id='reservation-table']/tr/td[last()]//button"));
-                btn.click();
+                WebElement btn = wrapper.findElementWithRetry(driver, By.xpath(
+                        "//tbody[@id='reservation-table']/tr/td[last()]//button"), 3);
+                wrapper.click(btn, driver);
                 try { Thread.sleep(500); } catch (InterruptedException ignored) {}
                 try { driver.switchTo().alert().accept(); } catch (Exception ignored) {}
             } catch (Exception ignored) {}
